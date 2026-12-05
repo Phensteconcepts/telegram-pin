@@ -1,17 +1,32 @@
-import os, requests
+import os, json, requests
+from datetime import datetime
+from zoneinfo import ZoneInfo
 
 TOKEN = os.environ["BOT_TOKEN"]
 CHAT_ID = os.environ["CHAT_ID"]
-TEXT = os.environ.get("MESSAGE", "Your message here")
-
 api = f"https://api.telegram.org/bot{TOKEN}"
+tz = ZoneInfo("Africa/Lagos")
+now = datetime.now(tz)
 
-r = requests.post(f"{api}/sendMessage",
-                  json={"chat_id": CHAT_ID, "text": TEXT})
-r.raise_for_status()
-msg_id = r.json()["result"]["message_id"]
+with open("schedule.json") as f:
+    items = json.load(f)
 
-p = requests.post(f"{api}/pinChatMessage",
-                  json={"chat_id": CHAT_ID, "message_id": msg_id})
-p.raise_for_status()
-print("Sent and pinned", msg_id)
+for item in items:
+    if item.get("sent"):
+        continue
+    when = datetime.strptime(item["time"], "%Y-%m-%d %H:%M").replace(tzinfo=tz)
+    if when > now:
+        continue
+
+    r = requests.post(f"{api}/sendMessage",
+                      json={"chat_id": CHAT_ID, "text": item["message"]})
+    r.raise_for_status()
+    msg_id = r.json()["result"]["message_id"]
+
+    item["sent"] = True
+    with open("schedule.json", "w") as f:
+        json.dump(items, f, indent=2, ensure_ascii=False)
+
+    p = requests.post(f"{api}/pinChatMessage",
+                      json={"chat_id": CHAT_ID, "message_id": msg_id})
+    print("Sent", item["time"], "| pin status:", p.status_code)
