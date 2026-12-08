@@ -1,12 +1,4 @@
 [
-  {
-    "time": "2026-12-08 10:10",
-    "message": "NEXT TASK\n\nShill $LAD to Kol tweets not more than 30 mins",
-    "sent": true
-  },
-  {
-    "time": "2026-12-05 20:12",
-    "message": "testing https://x.com/RealBaolaji/status/2129283991622606927?a=ltdfBNIAp7AVhb9PCWU&s=20",
-    "sent": true
-  }
+  {"time": "2026-12-09 09:00", "message": "First group message", "sent": false},
+  {"time": "2026-12-09 10:30", "chat_id": "-1009876543210", "message": "New group message", "sent": false}
 ]
