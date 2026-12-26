@@ -1,0 +1,4 @@
+[
+  {"time": "07:00", "message": "Good morning everyone", "last_sent": ""},
+  {"time": "20:00", "message": "Evening reminder", "days": ["mon", "wed", "fri"], "last_sent": ""}
+]
